@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading HICector</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0b0b18;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      border: 1px solid #3b3b6b;
+      border-radius: 12px;
+    }
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite ease-in-out;
+      object-fit: contain;
+      filter: brightness(0) invert(1) drop-shadow(0 0 15px rgba(124, 58, 237, 0.6));
+    }
+    .logo-title {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .logo-sub {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 30px;
+    }
+    .loader {
+      width: 150px;
+      height: 4px;
+      background: #1e1e3a;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .loader::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 50%;
+      background: #7c3aed;
+      border-radius: 4px;
+      animation: load 1.5s infinite ease-in-out alternate;
+    }
+    @keyframes load {
+      0% { transform: translateX(-100%); width: 20%; }
+      100% { transform: translateX(400%); width: 40%; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(124,58,237,0.3)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 25px rgba(124,58,237,0.8)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container">
+    <img src="hic-logo.png" class="logo-img" alt="HICector">
+  </div>
+  <div class="logo-title">HICector</div>
+  <div class="logo-sub">RS485 Monitor v1.0.0</div>
+  <div class="loader"></div>
+</body>
+</html>
